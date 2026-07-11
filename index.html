@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mujahid Jamal Othman | Civil Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0B3D91;
+            --accent: #1565C0;
+            --highlight: #00B8D9;
+            --bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-primary: #1E293B;
+            --text-secondary: #64748B;
+            --border: rgba(11, 61, 145, 0.08);
+            --shadow: 0 8px 32px rgba(11, 61, 145, 0.08);
+            --shadow-hover: 0 16px 48px rgba(11, 61, 145, 0.12);
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        [data-theme="dark"] {
+            --bg: #090D16;
+            --card-bg: #131B2E;
+            --text-primary: #E2E8F0;
+            --text-secondary: #94A3B8;
+            --border: rgba(255, 255, 255, 0.06);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.4);
+            --glass-bg: rgba(19, 27, 46, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', 'Noto Sans Arabic', 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+        [dir="rtl"] body { font-family: 'Noto Sans Arabic', 'Inter', 'Poppins', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+        .nav.scrolled {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(1.8);
+            -webkit-backdrop-filter: blur(20px) saturate(1.8);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-logo i { color: var(--highlight); }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: var(--highlight);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-actions { display: flex; align-items: center; gap: 1rem; }
+        .lang-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: inherit;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        .lang-btn:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .theme-toggle {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        .theme-toggle:hover { background: var(--primary); color: white; transform: rotate(15deg) scale(1.05); }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== CHAT WIDGET ===== */
+        .chat-launcher {
+            position: fixed;
+            bottom: 1.75rem;
+            right: 1.75rem;
+            z-index: 1200;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), var(--highlight));
+            box-shadow: 0 10px 30px rgba(11, 61, 145, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.4rem;
+            transition: var(--transition);
+        }
+        .chat-launcher:hover { transform: translateY(-3px) scale(1.05); }
+        .chat-launcher .chat-dot {
+            position: absolute;
+            top: 3px; right: 3px;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: #22C55E;
+            border: 2px solid var(--card-bg);
+        }
+        .chat-launcher .fa-xmark { display: none; }
+        .chat-launcher.open .fa-comment-dots { display: none; }
+        .chat-launcher.open .fa-xmark { display: inline-block; }
+
+        .chat-panel {
+            position: fixed;
+            bottom: 6rem;
+            right: 1.75rem;
+            z-index: 1200;
+            width: 360px;
+            max-width: calc(100vw - 2.5rem);
+            height: 520px;
+            max-height: calc(100vh - 9rem);
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px) saturate(1.8);
+            -webkit-backdrop-filter: blur(24px) saturate(1.8);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(16px) scale(0.98);
+            pointer-events: none;
+            transition: var(--transition);
+        }
+        .chat-panel.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+        }
+        .chat-header img {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.6);
+        }
+        .chat-header-info h4 { font-size: 0.92rem; font-weight: 600; line-height: 1.2; }
+        .chat-header-info span {
+            font-size: 0.72rem;
+            opacity: 0.85;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .chat-header-info span::before {
+            content: '';
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #22C55E;
+            display: inline-block;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+        .chat-msg {
+            max-width: 82%;
+            padding: 0.6rem 0.85rem;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            line-height: 1.45;
+            white-space: pre-wrap;
+        }
+        .chat-msg.bot {
+            align-self: flex-start;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-bottom-left-radius: 4px;
+        }
+        .chat-msg.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-msg.typing { display: flex; gap: 4px; align-items: center; padding: 0.75rem 0.9rem; }
+        .chat-msg.typing span {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--text-secondary);
+            animation: typingBounce 1.2s infinite ease-in-out;
+        }
+        .chat-msg.typing span:nth-child(2) { animation-delay: 0.15s; }
+        .chat-msg.typing span:nth-child(3) { animation-delay: 0.3s; }
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+            30% { transform: translateY(-4px); opacity: 1; }
+        }
+        .chat-quick {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            padding: 0 1rem 0.75rem;
+        }
+        .chat-quick button {
+            font-family: inherit;
+            font-size: 0.72rem;
+            padding: 0.35rem 0.7rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .chat-quick button:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .chat-input-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border-top: 1px solid var(--border);
+        }
+        .chat-input-row input {
+            flex: 1;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border-radius: 24px;
+            padding: 0.6rem 1rem;
+            font-family: inherit;
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .chat-input-row input:focus { border-color: var(--accent); }
+        .chat-send {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--highlight));
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .chat-send:hover { transform: scale(1.06); }
+        .chat-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        @media (max-width: 480px) {
+            .chat-panel { right: 1rem; bottom: 5.5rem; width: calc(100vw - 2rem); }
+            .chat-launcher { right: 1.25rem; bottom: 1.25rem; }
+        }
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(11,61,145,0.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 50%, rgba(0,184,217,0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .hero-content { max-width: 900px; text-align: center; position: relative; z-index: 1; }
+        .hero-avatar {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-avatar::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--highlight));
+            z-index: -1;
+            animation: avatarGlow 3s ease-in-out infinite;
+        }
+        @keyframes avatarGlow {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+        .hero-avatar img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--card-bg);
+            transition: var(--transition);
+        }
+        .hero-avatar:hover img { transform: scale(1.02); }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        .hero-badge i { color: var(--highlight); }
+        .hero-name {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            animation: fadeInUp 0.8s ease 0.1s forwards;
+            opacity: 0;
+        }
+        .hero-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+        .hero-typing {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--highlight);
+            min-height: 1.6em;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+        .hero-typing .cursor {
+            display: inline-block;
+            width: 2px; height: 1.2em;
+            background: var(--highlight);
+            margin-left: 2px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+        .hero-affiliation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+        .hero-affiliation i { color: var(--accent); }
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.5s forwards;
+            opacity: 0;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2rem;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 8px 24px rgba(11,61,145,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(11,61,145,0.4);
+        }
+        .btn-outline {
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        .hero-social {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2.5rem;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+            opacity: 0;
+        }
+        .social-link {
+            width: 46px; height: 46px;
+            border-radius: 14px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-4px) scale(1.1);
+            border-color: var(--primary);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--highlight);
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        .about-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .about-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-4px);
+        }
+        .about-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .about-card h3 i {
+            width: 40px; height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        .about-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        .credential-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .credential-item:last-child { border-bottom: none; }
+        .credential-icon {
+            width: 48px; height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(11,61,145,0.1), rgba(0,184,217,0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .credential-content h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        .credential-content p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--highlight));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .skill-card:hover::before { transform: scaleX(1); }
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+        .skill-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+        .skill-name {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+        .skill-name i {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        .skill-level {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            background: linear-gradient(135deg, rgba(11,61,145,0.1), rgba(0,184,217,0.1));
+            color: var(--primary);
+        }
+        .skill-bar {
+            height: 8px;
+            background: var(--bg);
+            border-radius: 50px;
+            overflow: hidden;
+            position: relative;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 50px;
+            background: linear-gradient(90deg, var(--primary), var(--highlight));
+            position: relative;
+            transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .skill-bar-fill::after {
+            content: '';
+            position: absolute;
+            right: 0; top: 0; bottom: 0;
+            width: 20px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+            border-radius: 50px;
+        }
+        .filter-tabs {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 16px rgba(11,61,145,0.25);
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+        .project-image {
+            width: 100%; height: 220px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .project-image i {
+            font-size: 3.5rem;
+            color: rgba(255,255,255,0.9);
+            position: relative;
+            z-index: 1;
+        }
+        .project-content { padding: 1.8rem; }
+        .project-tag {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, rgba(11,61,145,0.08), rgba(0,184,217,0.08));
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+        .project-footer {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--border);
+        }
+        .project-tech {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: var(--bg);
+            padding: 0.35rem 0.8rem;
+            border-radius: 8px;
+        }
+        .project-card.hidden { display: none; }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .contact-form-card, .contact-info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--bg);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(21,101,192,0.1);
+        }
+        .form-group textarea { min-height: 140px; resize: vertical; }
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 24px rgba(11,61,145,0.25);
+        }
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(11,61,145,0.35);
+        }
+        .contact-info-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        .contact-item:last-child { border-bottom: none; }
+        .contact-item:hover { padding-left: 0.5rem; }
+        .contact-item:hover .contact-icon {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+        }
+        .contact-icon {
+            width: 48px; height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(11,61,145,0.1), rgba(0,184,217,0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .contact-text h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+        }
+        .contact-text p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        .contact-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .contact-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            border-radius: 12px;
+            background: var(--bg);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+        .contact-chip:hover {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            height: 200px;
+        }
+        .map-container iframe { width: 100%; height: 100%; border: none; }
+        .alert {
+            position: fixed;
+            top: 100px; right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 12px 32px rgba(16,185,129,0.3);
+            z-index: 9999;
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .alert.show { transform: translateX(0); }
+        [dir="rtl"] .alert { right: auto; left: 2rem; transform: translateX(-150%); }
+        [dir="rtl"] .alert.show { transform: translateX(0); }
+        footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .footer-content { max-width: 1200px; margin: 0 auto; }
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: var(--glass-bg);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                border-bottom: 1px solid var(--glass-border);
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero { padding-top: 6rem; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .hero-actions { flex-direction: column; align-items: center; }
+            .btn { width: 100%; justify-content: center; }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+    </style>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+    <nav class="nav" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <i class="fas fa-hard-hat"></i>
+                <span data-i18n="brand">MJO</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active" data-i18n="nav_home">Home</a></li>
+                <li><a href="#about" data-i18n="nav_about">About</a></li>
+                <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-avatar">
+              <img src="profile.jpg" alt="Mujahid Jamal Othman">
+            </div>
+            <div class="hero-badge">
+                <i class="fas fa-check-circle"></i>
+                <span data-i18n="hero_badge">Civil Engineer & Technical Staff</span>
+            </div>
+            <h1 class="hero-name" data-i18n="hero_name">Mujahid Jamal Othman</h1>
+            <p class="hero-title" data-i18n="hero_title">Civil Engineer & Technical Staff</p>
+            <div class="hero-typing">
+                <span id="typingText"></span><span class="cursor"></span>
+            </div>
+            <div class="hero-affiliation">
+                <i class="fas fa-university"></i>
+                <span data-i18n="hero_affiliation">Duhok Polytechnic University (DPU) — Civil Engineering Department</span>
+            </div>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-folder-open"></i>
+                    <span data-i18n="btn_projects">View Projects</span>
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i>
+                    <span data-i18n="btn_contact">Get in Touch</span>
+                </a>
+            </div>
+            <div class="hero-social">
+                <a href="https://wa.me/9647503990446" target="_blank" class="social-link" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://instagram.com/eng.mujahid_jamal" target="_blank" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://facebook.com/Mujahid Miziri" target="_blank" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://staff.dpu.edu.krd/mujahid.othman" target="_blank" class="social-link" title="DPU Staff Portal"><i class="fas fa-globe"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-header reveal">
+            <div class="section-label"><i class="fas fa-user"></i><span data-i18n="about_label">About Me</span></div>
+            <h2 class="section-title" data-i18n="about_title">Credentials & Expertise</h2>
+            <p class="section-subtitle" data-i18n="about_subtitle">A dedicated civil engineer with specialized training in structural and highway engineering.</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card reveal">
+                <h3><i class="fas fa-graduation-cap"></i> <span data-i18n="edu_title">Education</span></h3>
+                <p data-i18n="edu_desc">My academic journey has equipped me with comprehensive knowledge in civil engineering principles, structural analysis, and infrastructure design methodologies.</p>
+                <div class="credential-item">
+                    <div class="credential-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="credential-content">
+                        <h4 data-i18n="edu_hd">Higher Diploma in Civil Engineering</h4>
+                        <p data-i18n="edu_hd_school">Duhok University</p>
+                    </div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-icon"><i class="fas fa-university"></i></div>
+                    <div class="credential-content">
+                        <h4 data-i18n="edu_bs">B.Sc. in Highway and Bridge Design</h4>
+                        <p data-i18n="edu_bs_school">Duhok Polytechnic University</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-card reveal">
+                <h3><i class="fas fa-map-marker-alt"></i> <span data-i18n="location_title">Location</span></h3>
+                <p data-i18n="location_desc">Based in Duhok, Kurdistan Region, Iraq. Serving the region with professional civil engineering expertise and technical support for academic and practical projects.</p>
+                <div class="credential-item">
+                    <div class="credential-icon"><i class="fas fa-building"></i></div>
+                    <div class="credential-content">
+                        <h4 data-i18n="affiliation">Duhok Polytechnic University</h4>
+                        <p data-i18n="dept">Civil Engineering Department</p>
+                    </div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-icon"><i class="fas fa-phone"></i></div>
+                    <div class="credential-content">
+                        <h4 data-i18n="phone_label">Phone / WhatsApp</h4>
+                        <p>+964 (0) 750 399 0446</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-header reveal">
+            <div class="section-label"><i class="fas fa-tools"></i><span data-i18n="skills_label">Technical Skills</span></div>
+            <h2 class="section-title" data-i18n="skills_title">Tools & Proficiency</h2>
+            <p class="section-subtitle" data-i18n="skills_subtitle">Expert-level command of industry-standard civil engineering software and field equipment.</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card reveal">
+                <div class="skill-header">
+                    <div class="skill-name"><i class="fas fa-drafting-compass"></i>AutoCAD</div>
+                    <span class="skill-level" data-i18n="level_expert">Expert</span>
+                </div>
+                <div class="skill-bar"><div class="skill-bar-fill" data-width="95%"></div></div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-header">
+                    <div class="skill-name"><i class="fas fa-road"></i>Civil 3D</div>
+                    <span class="skill-level" data-i18n="level_advanced">Advanced</span>
+                </div>
+                <div class="skill-bar"><div class="skill-bar-fill" data-width="90%"></div></div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-header">
+                    <div class="skill-name"><i class="fas fa-ruler-combined"></i><span data-i18n="skill_surveying">Leica Total Station</span></div>
+                    <span class="skill-level" data-i18n="level_expert">Expert</span>
+                </div>
+                <div class="skill-bar"><div class="skill-bar-fill" data-width="92%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header reveal">
+            <div class="section-label"><i class="fas fa-layer-group"></i><span data-i18n="projects_label">Portfolio</span></div>
+            <h2 class="section-title" data-i18n="projects_title">Featured Projects</h2>
+            <p class="section-subtitle" data-i18n="projects_subtitle">A selection of engineering projects demonstrating practical application of civil engineering expertise.</p>
+        </div>
+        <div class="filter-tabs reveal">
+            <button class="filter-btn active" data-filter="all" data-i18n="filter_all">All</button>
+            <button class="filter-btn" data-filter="highways" data-i18n="filter_highways">Highways & Infrastructure</button>
+            <button class="filter-btn" data-filter="structural" data-i18n="filter_structural">Structural Design</button>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+            <div class="project-card reveal" data-category="highways">
+                <div class="project-image"><i class="fas fa-road"></i></div>
+                <div class="project-content">
+                    <span class="project-tag" data-i18n="tag_highways">Highways & Infrastructure</span>
+                    <h3 class="project-title" data-i18n="proj1_title">Multi-Lane Highway Corridor</h3>
+                    <p class="project-desc" data-i18n="proj1_desc">Complete geometric corridor design with volume earthwork calculations. Layout verification performed using Leica Total Station for precise field positioning and alignment.</p>
+                    <div class="project-footer">
+                        <span class="project-tech"><i class="fas fa-drafting-compass"></i> Civil 3D</span>
+                        <span class="project-tech"><i class="fas fa-ruler-combined"></i> Total Station</span>
+                        <span class="project-tech"><i class="fas fa-calculator"></i> Earthwork</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header reveal">
+            <div class="section-label"><i class="fas fa-paper-plane"></i><span data-i18n="contact_label">Contact</span></div>
+            <h2 class="section-title" data-i18n="contact_title">Get in Touch</h2>
+            <p class="section-subtitle" data-i18n="contact_subtitle">Reach out for collaborations, academic inquiries, or engineering consultations.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-form-card reveal">
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name" data-i18n="form_name">Full Name</label>
+                        <input type="text" id="name" name="name" required data-i18n-placeholder="placeholder_name" placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-i18n="form_email">Email Address</label>
+                        <input type="email" id="email" name="email" required data-i18n-placeholder="placeholder_email" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject" data-i18n="form_subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required data-i18n-placeholder="placeholder_subject" placeholder="How can I help?">
+                    </div>
+                    <div class="form-group">
+                        <label for="message" data-i18n="form_message">Message</label>
+                        <textarea id="message" name="message" required data-i18n-placeholder="placeholder_message" placeholder="Write your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit" data-i18n="form_submit">Send Message</button>
+                </form>
+            </div>
+            <div class="contact-info-card reveal">
+                <h3 data-i18n="contact_info_title">Contact Information</h3>
+                <a href="https://wa.me/9647503990446" target="_blank" class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="contact-text">
+                        <h4 data-i18n="contact_whatsapp">WhatsApp</h4>
+                        <p>+964 (0) 750 399 0446</p>
+                    </div>
+                </a>
+                <a href="mailto:mujahid.othman@dpu.edu.krd" class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-text">
+                        <h4 data-i18n="contact_email">Academic Email</h4>
+                        <p>mujahid.othman@dpu.edu.krd</p>
+                    </div>
+                </a>
+                <a href="https://staff.dpu.edu.krd/mujahid.othman" target="_blank" class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-globe"></i></div>
+                    <div class="contact-text">
+                        <h4 data-i18n="contact_portal">DPU Staff Portal</h4>
+                        <p>staff.dpu.edu.krd/mujahid.othman</p>
+                    </div>
+                </a>
+                <div class="contact-item" style="cursor: default;">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-text">
+                        <h4 data-i18n="contact_location">Location</h4>
+                        <p data-i18n="location_full">Duhok, Kurdistan Region, Iraq</p>
+                    </div>
+                </div>
+                <div class="contact-actions">
+                    <a href="https://wa.me/9647503990446" target="_blank" class="contact-chip"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    <a href="https://instagram.com/eng.mujahid_jamal" target="_blank" class="contact-chip"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="https://facebook.com/Mujahid Miziri" target="_blank" class="contact-chip"><i class="fab fa-facebook-f"></i> Facebook</a>
+                    <a href="https://staff.dpu.edu.krd/mujahid.othman" target="_blank" class="contact-chip"><i class="fas fa-university"></i> DPU Portal</a>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d102083.09444217262!2d42.8787604!3d36.8679052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40088ec82a291555%3A0x98f8d2d85c0da5d1!2sDuhok%2C%20Iraq!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Mujahid Jamal Othman</div>
+            <p class="footer-text" data-i18n="footer_text">Civil Engineer & Technical Staff at Duhok Polytechnic University</p>
+            <p class="footer-text" style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.7;">
+                <span data-i18n="footer_rights">All rights reserved.</span> &copy; 2026
+            </p>
+        </div>
+    </footer>
+
+    <div class="alert" id="alert">
+        <i class="fas fa-check-circle"></i>
+        <span id="alertText">Message sent successfully!</span>
+    </div>
+
+    <!-- ===== CHAT WIDGET ===== -->
+    <button class="chat-launcher" id="chatLauncher" aria-label="Open chat assistant">
+        <span class="chat-dot"></span>
+        <i class="fas fa-comment-dots"></i>
+        <i class="fas fa-xmark"></i>
+    </button>
+
+    <div class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+            <img src="profile.jpg" alt="Mujahid Jamal Othman">
+            <div class="chat-header-info">
+                <h4>Mujahid's Assistant</h4>
+                <span>Online 24/7</span>
+            </div>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-quick" id="chatQuick">
+            <button type="button" data-q="What are Mujahid's qualifications?">Qualifications</button>
+            <button type="button" data-q="What software and tools does he use?">Skills & tools</button>
+            <button type="button" data-q="Can you show me his projects?">Projects</button>
+            <button type="button" data-q="How do I contact him?">Contact</button>
+        </div>
+        <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Ask a question..." autocomplete="off">
+            <button class="chat-send" id="chatSend" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <script>
+
+        const translations = {
+            en: {
+                brand: "MJO",
+                nav_home: "Home",
+                nav_about: "About",
+                nav_projects: "Projects",
+                nav_contact: "Contact",
+                hero_badge: "Civil Engineer & Technical Staff",
+                hero_name: "Mujahid Jamal Othman",
+                hero_title: "Civil Engineer & Technical Staff",
+                hero_affiliation: "Duhok Polytechnic University (DPU) — Civil Engineering Department",
+                btn_projects: "View Projects",
+                btn_contact: "Get in Touch",
+                about_label: "About Me",
+                about_title: "Credentials & Expertise",
+                about_subtitle: "A dedicated civil engineer with specialized training in structural and highway engineering.",
+                edu_title: "Education",
+                edu_desc: "My academic journey has equipped me with comprehensive knowledge in civil engineering principles, structural analysis, and infrastructure design methodologies.",
+                edu_hd: "Higher Diploma in Civil Engineering",
+                edu_hd_school: "Duhok University",
+                edu_bs: "B.Sc. in Highway and Bridge Design",
+                edu_bs_school: "Duhok Polytechnic University",
+                location_title: "Location",
+                location_desc: "Based in Duhok, Kurdistan Region, Iraq. Serving the region with professional civil engineering expertise and technical support for academic and practical projects.",
+                affiliation: "Duhok Polytechnic University",
+                dept: "Civil Engineering Department",
+                phone_label: "Phone / WhatsApp",
+                skills_label: "Technical Skills",
+                skills_title: "Tools & Proficiency",
+                skills_subtitle: "Expert-level command of industry-standard civil engineering software and field equipment.",
+                skill_surveying: "Leica Total Station",
+                level_expert: "Expert",
+                level_advanced: "Advanced",
+                projects_label: "Portfolio",
+                projects_title: "Featured Projects",
+                projects_subtitle: "A selection of engineering projects demonstrating practical application of civil engineering expertise.",
+                filter_all: "All",
+                filter_highways: "Highways & Infrastructure",
+                filter_structural: "Structural Design",
+                tag_highways: "Highways & Infrastructure",
+                proj1_title: "Multi-Lane Highway Corridor",
+                proj1_desc: "Complete geometric corridor design with volume earthwork calculations. Layout verification performed using Leica Total Station for precise field positioning and alignment.",
+                contact_label: "Contact",
+                contact_title: "Get in Touch",
+                contact_subtitle: "Reach out for collaborations, academic inquiries, or engineering consultations.",
+                form_name: "Full Name",
+                form_email: "Email Address",
+                form_subject: "Subject",
+                form_message: "Message",
+                form_submit: "Send Message",
+                placeholder_name: "Your name",
+                placeholder_email: "your@email.com",
+                placeholder_subject: "How can I help?",
+                placeholder_message: "Write your message here...",
+                contact_info_title: "Contact Information",
+                contact_whatsapp: "WhatsApp",
+                contact_email: "Academic Email",
+                contact_portal: "DPU Staff Portal",
+                contact_location: "Location",
+                location_full: "Duhok, Kurdistan Region, Iraq",
+                footer_text: "Civil Engineer & Technical Staff at Duhok Polytechnic University",
+                footer_rights: "All rights reserved.",
+                alert_success: "Message sent successfully!",
+                typing_texts: ["Structural Design", "Highway Engineering", "Bridge Design", "Site Surveying", "Civil 3D Modeling"]
+            },
+            ar: {
+                brand: "مجاهد",
+                nav_home: "الرئيسية",
+                nav_about: "نبذة عني",
+                nav_projects: "المشاريع",
+                nav_contact: "تواصل",
+                hero_badge: "مهندس مدني وموظف تقني",
+                hero_name: "مجاهد جمال عثمان",
+                hero_title: "مهندس مدني وموظف تقني",
+                hero_affiliation: "جامعة دهوك التقنية (DPU) — قسم الهندسة المدنية",
+                btn_projects: "عرض المشاريع",
+                btn_contact: "تواصل معي",
+                about_label: "نبذة عني",
+                about_title: "المؤهلات والخبرة",
+                about_subtitle: "مهندس مدني متخصص في الهندسة الإنشائية و تصميم الطرق والجسور.",
+                edu_title: "التعليم",
+                edu_desc: "رحلتي الأكاديمية زودتني بمعرفة شاملة في مبادئ الهندسة المدنية، التحليل الإنشائي، ومنهجيات تصميم البنية التحتية.",
+                edu_hd: "دبلوم عالي في الهندسة المدنية",
+                edu_hd_school: "جامعة دهوك",
+                edu_bs: "بكالوريوس في تصميم الطرق والجسور",
+                edu_bs_school: "جامعة دهوك التقنية",
+                location_title: "الموقع",
+                location_desc: "مقيم في دهوك، إقليم كردستان، العراق. أقدم خبرة هندسية مدنية احترافية ودعم تقني للمشاريع الأكاديمية والعملية.",
+                affiliation: "جامعة دهوك التقنية",
+                dept: "قسم الهندسة المدنية",
+                phone_label: "الهاتف / واتساب",
+                skills_label: "المهارات التقنية",
+                skills_title: "الأدوات والكفاءة",
+                skills_subtitle: "إتقان متقدم لبرامج الهندسة المدنية والمعدات الميدانية.",
+                skill_surveying: "جهاز ليكا توتال ستاشن",
+                level_expert: "خبير",
+                level_advanced: "متقدم",
+                projects_label: "المحفظة",
+                projects_title: "المشاريع المميزة",
+                projects_subtitle: "مجموعة من المشاريع الهندسية التي تظهر التطبيق العملي للخبرة الهندسية.",
+                filter_all: "الكل",
+                filter_highways: "الطرق والبنية التحتية",
+                filter_structural: "التصميم الإنشائي",
+                tag_highways: "الطرق والبنية التحتية",
+                proj1_title: "ممر طريق متعدد المسارات",
+                proj1_desc: "تصميم هندسي كامل للممر مع حسابات أحجام الأعمال الترابية. التحقق من التخطيط باستخدام جهاز ليكا توتال ستاشن لتحديد المواقع بدقة.",
+                contact_label: "تواصل",
+                contact_title: "تواصل معي",
+                contact_subtitle: "تواصل للتعاون، الاستفسارات الأكاديمية، أو الاستشارات الهندسية.",
+                form_name: "الاسم الكامل",
+                form_email: "البريد الإلكتروني",
+                form_subject: "الموضوع",
+                form_message: "الرسالة",
+                form_submit: "إرسال الرسالة",
+                placeholder_name: "اسمك",
+                placeholder_email: "بريدك@email.com",
+                placeholder_subject: "كيف يمكنني المساعدة؟",
+                placeholder_message: "اكتب رسالتك هنا...",
+                contact_info_title: "معلومات التواصل",
+                contact_whatsapp: "واتساب",
+                contact_email: "البريد الأكاديمي",
+                contact_portal: "بوابة موظفي DPU",
+                contact_location: "الموقع",
+                location_full: "دهوك، إقليم كردستان، العراق",
+                footer_text: "مهندس مدني وموظف تقني في جامعة دهوك التقنية",
+                footer_rights: "جميع الحقوق محفوظة.",
+                alert_success: "تم إرسال الرسالة بنجاح!",
+                typing_texts: ["التصميم الإنشائي", "هندسة الطرق", "تصميم الجسور", "المساحة الميدانية", "نمذجة Civil 3D"]
+            },
+            kr: {
+                brand: "مجاهد",
+                nav_home: "سەرەکی",
+                nav_about: "دەربارەی من",
+                nav_projects: "پڕۆژە",
+                nav_contact: "پەیوەندی",
+                hero_badge: "ئەندازیارێ شارستانی و ستافێ تەکنیکی",
+                hero_name: "مجاهد جەمال عوسمان",
+                hero_title: "ئەندازیارێ شارستانی و ستافێ تەکنیکی",
+                hero_affiliation: "زانکۆیا پۆلیتەکنیکی دهۆک (DPU) — پشکا ئەندازیاریا شارستانی",
+                btn_projects: "پڕۆژەیان ببینە",
+                btn_contact: "پەیوەندیێ بکە",
+                about_label: "دەربارەی من",
+                about_title: "باوەرنامە و شارەزایی",
+                about_subtitle: "ئەندازیارەکێ شارستانی یێ تایبەتمەند د بوارێ ئەندازیاریا ئاڤاهی و رێ و پراندا.",
+                edu_title: "خاندن",
+                edu_desc: "گەشتامن د بوارێ خاندنێدا زانیاریێن گشتی پێشکێشی من کرینە لسەر بنەمایێن ئەندازیاریا شارستانی، شیکاریا ئاڤاهی، و رێبازێن دیزاینکرنا ژێرخانێ.",
+                edu_hd: "دیپلۆما بلند یا ئەندازیاریا شارستانی",
+                edu_hd_school: "زانکۆیا دهۆک",
+                edu_bs: "بەکالۆریۆس د دیزاینکرنا رێ و پرداندا",
+                edu_bs_school: "زانکۆیا پۆلیتەکنیکی دهۆک",
+                location_title: "جهـ",
+                location_desc: "ل دهۆکێ، هەرێما کوردستانێ، عیراقێ. خزمەتگوزاری ب شارەزاییا پرۆفیشنال یا ئەندازیاریا شارستانی و پشتەڤانیا تەکنیکی بۆ پرۆژەیێن ئەکادیمی و پراکتیکی.",
+                affiliation: "زانکۆیا پۆلیتەکنیکی دهۆک",
+                dept: "پشکا ئەندازیاریا شارستانی",
+                phone_label: "تەلەفۆن / واتساپ",
+                skills_label: "شیانێن تەکنیکی",
+                skills_title: "ئامراز و شارەزایی",
+                skills_subtitle: "شارەزایەکا بلند لسەر نەرمەکالایێن ستاندارد یێن ئەندازیاریا شارستانی و ئامیرێن بوارێ.",
+                skill_surveying: "لایکا توتال ستەیشن",
+                level_expert: "شارەزا",
+                level_advanced: "پێشکەفتی",
+                projects_label: "پۆرتفۆلیۆ",
+                projects_title: "پڕۆژەیێن هەلبژارتی",
+                projects_subtitle: "هەلبژارتەک ژ پرۆژەیێن ئەندازیاری کو شارەزاییا پراکتیکی یا ئەندازیاریا شارستانی دیار دکەن.",
+                filter_all: "هەموو",
+                filter_highways: "رێ و ژێرخان",
+                filter_structural: "دیزاینا ئاڤاهی",
+                tag_highways: "رێ و ژێرخان",
+                proj1_title: "رێکا چەند رێڕەڤی",
+                proj1_desc: "دیزاینەکا ئەندازیاری یا تەمام بۆ رێکا چەند رێڕەڤی دگەل ژمارتنا قەبارەیێن کارێن ئەردی. پشتراستکرنا رێکخستنێ ب رێکا بکارئینانا لایکا توتال ستەیشن بۆ جێگیرکرنا دروست یا بوارێ.",
+                contact_label: "پەیوەندی",
+                contact_title: "پەیوەندیێ بکە",
+                contact_subtitle: "پەیوەندیێ بکە بۆ هاریکاری، پرسیارێن ئەکادیمی، یان راوێژکاریا ئەندازیاری.",
+                form_name: "ناڤێ تەمام",
+                form_email: "ناڤ و نیشانێ ئیمەیلی",
+                form_subject: "بابەت",
+                form_message: "پەیام",
+                form_submit: "پەیامێ فرێکە",
+                placeholder_name: "ناڤێ تە",
+                placeholder_email: "ئیمەیلا تە@email.com",
+                placeholder_subject: "چەوا دشێم هاریکار بم؟",
+                placeholder_message: "پەیاما تە لڤێرێ بنڤێسە...",
+                contact_info_title: "زانیاریێن پەیوەندیێ",
+                contact_whatsapp: "واتساپ",
+                contact_email: "ئیمەیلا ئەکادیمی",
+                contact_portal: "پۆرتا ستافێ DPU",
+                contact_location: "جهـ",
+                location_full: "دهۆک، هەرێما کوردستانێ، عیراق",
+                footer_text: "ئەندازیارێ شارستانی و ستافێ تەکنیکی ل زانکۆیا پۆلیتەکنیکی دهۆک",
+                footer_rights: "هەموو ماف پاراستینە.",
+                alert_success: "پەیام ب سەرکەفتیانە هاتە فرێکرن!",
+                typing_texts: ["دیزاینا ئاڤاهی", "ئەندازیاریا رێیان", "دیزاینا پردان", "پێڤانا بوارێ", "مۆدێلا Civil 3D"]
+            }
+        };
+
+        let currentLang = 'en';
+        const langOrder = ['en', 'ar', 'kr'];
+        const langLabels = { en: 'EN', ar: 'AR', kr: 'KR' };
+
+        function toggleLang() {
+            const idx = langOrder.indexOf(currentLang);
+            currentLang = langOrder[(idx + 1) % langOrder.length];
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            const t = translations[currentLang];
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = (currentLang === 'ar' || currentLang === 'kr') ? 'rtl' : 'ltr';
+            document.getElementById('langBtn').textContent = langLabels[currentLang];
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key] !== undefined) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = t[key];
+                    } else {
+                        el.textContent = t[key];
+                    }
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (t[key] !== undefined) el.placeholder = t[key];
+            });
+
+            if (typingInterval) clearInterval(typingInterval);
+            startTyping();
+        }
+
+        // ===== THEME =====
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.removeAttribute('data-theme');
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // ===== TYPING ANIMATION =====
+        let typingInterval;
+        function startTyping() {
+            const t = translations[currentLang];
+            const texts = t.typing_texts;
+            const el = document.getElementById('typingText');
+            let textIdx = 0, charIdx = 0, isDeleting = false;
+
+            function type() {
+                const current = texts[textIdx];
+                if (isDeleting) {
+                    el.textContent = current.substring(0, charIdx - 1);
+                    charIdx--;
+                } else {
+                    el.textContent = current.substring(0, charIdx + 1);
+                    charIdx++;
+                }
+                let speed = isDeleting ? 50 : 100;
+                if (!isDeleting && charIdx === current.length) {
+                    speed = 2000;
+                    isDeleting = true;
+                } else if (isDeleting && charIdx === 0) {
+                    isDeleting = false;
+                    textIdx = (textIdx + 1) % texts.length;
+                    speed = 500;
+                }
+                typingInterval = setTimeout(type, speed);
+            }
+            type();
+        }
+
+        // ===== PROJECT FILTERING =====
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                document.querySelectorAll('.project-card').forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // ===== CONTACT FORM =====
+        function handleSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('contactForm');
+            const name = encodeURIComponent(form.name.value.trim());
+            const email = encodeURIComponent(form.email.value.trim());
+            const subject = encodeURIComponent(form.subject.value.trim() || 'New contact request');
+            const message = encodeURIComponent(form.message.value.trim());
+            const mailto = `mailto:mujahid.othman@dpu.edu.krd?subject=${subject}&body=Name:%20${name}%0D%0AEmail:%20${email}%0D%0A%0D%0A${message}`;
+
+            window.location.href = mailto;
+
+            const t = translations[currentLang];
+            document.getElementById('alertText').textContent = t.alert_success;
+            const alert = document.getElementById('alert');
+            alert.classList.add('show');
+            form.reset();
+            setTimeout(() => alert.classList.remove('show'), 3000);
+        }
+
+        // ===== MOBILE MENU =====
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // ===== SCROLL NAV =====
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // ===== SCROLL REVEAL =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if (entry.target.querySelectorAll) {
+                        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                            bar.style.width = bar.getAttribute('data-width');
+                        });
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ===== ACTIVE NAV LINK =====
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+            });
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+            });
+        });
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('themeIcon').className = 'fas fa-sun';
+            }
+            startTyping();
+        });
+
+        // ===== CHAT WIDGET =====
+        (function () {
+            const CHAT_ENDPOINT = '/api/chat'; // backend proxy — see api/chat.js
+            const launcher = document.getElementById('chatLauncher');
+            const panel = document.getElementById('chatPanel');
+            const messagesEl = document.getElementById('chatMessages');
+            const quickEl = document.getElementById('chatQuick');
+            const inputEl = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('chatSend');
+
+            let history = []; // {role: 'user'|'assistant', content: string}[]
+            let opened = false;
+
+            function addMessage(role, text) {
+                const div = document.createElement('div');
+                div.className = 'chat-msg ' + (role === 'user' ? 'user' : 'bot');
+                div.textContent = text;
+                messagesEl.appendChild(div);
+                messagesEl.scrollTop = messagesEl.scrollHeight;
+                return div;
+            }
+
+            function showTyping() {
+                const div = document.createElement('div');
+                div.className = 'chat-msg bot typing';
+                div.id = 'typingIndicator';
+                div.innerHTML = '<span></span><span></span><span></span>';
+                messagesEl.appendChild(div);
+                messagesEl.scrollTop = messagesEl.scrollHeight;
+            }
+
+            function hideTyping() {
+                const t = document.getElementById('typingIndicator');
+                if (t) t.remove();
+            }
+
+            async function sendMessage(text) {
+                if (!text.trim()) return;
+                addMessage('user', text);
+                history.push({ role: 'user', content: text });
+                inputEl.value = '';
+                sendBtn.disabled = true;
+                quickEl.style.display = 'none';
+                showTyping();
+
+                try {
+                    const res = await fetch(CHAT_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ messages: history })
+                    });
+                    if (!res.ok) throw new Error('Request failed');
+                    const data = await res.json();
+                    hideTyping();
+                    const reply = data.reply || "Sorry, I couldn't process that right now.";
+                    addMessage('bot', reply);
+                    history.push({ role: 'assistant', content: reply });
+                } catch (err) {
+                    hideTyping();
+                    addMessage('bot', "I'm having trouble connecting right now. Please reach out directly via WhatsApp or email — you'll find both in the Contact section.");
+                }
+                sendBtn.disabled = false;
+            }
+
+            launcher.addEventListener('click', () => {
+                opened = !opened;
+                launcher.classList.toggle('open', opened);
+                panel.classList.toggle('open', opened);
+                if (opened && messagesEl.children.length === 0) {
+                    addMessage('bot', "Hi! 👋 I'm Mujahid's virtual assistant, here 24/7. Ask me about his qualifications, technical skills, projects, or how to get in touch.");
+                }
+                if (opened) inputEl.focus();
+            });
+
+            quickEl.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => sendMessage(btn.getAttribute('data-q')));
+            });
+
+            sendBtn.addEventListener('click', () => sendMessage(inputEl.value));
+            inputEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') sendMessage(inputEl.value);
+            });
+        })();
+    </script>
+</body>
+</html>
